@@ -1,0 +1,23 @@
+# 🇸🇦 Enterprise Saudi Data Platform: End-to-End Modern Data Pipeline
+
+An enterprise-grade, fully automated Data Engineering and Business Intelligence (BI) platform tailored for the Saudi retail market. The system seamlessly orchestrates data flow from transactional point-of-sale systems (ERP) through a scalable Data Lake and Data Warehouse, culminating in a secure, high-performance analytical dashboard. 
+
+The entire ecosystem is architected around strict data governance principles, ensuring compliance with the Saudi Data and AI Authority (**SDAIA**) and the Personal Data Protection Law (**PDPL**).
+
+---
+
+## 🏗️ System Architecture & Data Flow
+
+The platform implements a decoupled, modern data stack utilizing containerized infrastructure to transition data through raw, processed, and analytical layers.
+
+```text
+[ Distributed ERP (PostgreSQL:5431) ] 
+                 │
+                 ▼  (Daily Ingestion / Parquet Serialization)
+[ Object Storage Data Lake (MinIO S3:9000) ]
+                 │
+                 ▼  (ETL / Feature Engineering / Security Masking)
+[ Analytical Data Warehouse (PostgreSQL:5433) ]
+                 │
+                 ▼  (OLAP Queries / Session Caching)
+[ Interactive BI Dashboard (Streamlit) ]

@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  # 1. سيرفر الـ ERP (قاعدة بيانات المبيعات الخام - تم تغيير البورت الخارجي لـ 5431)
+  erp_db:
+    image: postgres:15
+    container_name: erp_postgres
+    environment:
+      POSTGRES_USER: saudi_admin
+      POSTGRES_PASSWORD: SaudiPassword2026
+      POSTGRES_DB: erp_production
+    ports:
+      - "5431:5432"
+    volumes:
+      - erp_data:/var/lib/postgresql/data
+
+  # 2. سيرفر الـ Data Warehouse (مستودع البيانات النهائي للتحليل)
+  warehouse_db:
+    image: postgres:15
+    container_name: warehouse_postgres
+    environment:
+      POSTGRES_USER: dwh_analytics
+      POSTGRES_PASSWORD: DwhPassword2026
+      POSTGRES_DB: saudi_market_dwh
+    ports:
+      - "5433:5432"
+    volumes:
+      - dwh_data:/var/lib/postgresql/data
+
+  # 3. سيرفر MinIO (بحيرة البيانات - Data Lake لتخزين ملفات الـ Parquet المشفرة)
+  data_lake:
+    image: minio/minio
+    container_name: saudi_data_lake
+    ports:
+      - "9000:9000" # بورت ربط الكود بـ API الـ S3
+      - "9001:9001" # بورت الشاشة الرسومية (Dashboard) للمتصفح
+    environment:
+      MINIO_ROOT_USER: saudi_lake_admin
+      MINIO_ROOT_PASSWORD: LakePassword2026
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+
+volumes:
+  erp_data:
+  dwh_data:
+  minio_data:
